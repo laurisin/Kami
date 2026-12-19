@@ -1,6 +1,6 @@
 {
   "name": "VOLCA-4 Drum Machine",
-  "description": "Four-part Korg Volca style Web Audio drum machine and FM synthesizer optimized for 10-inch tablets.",
+  "description": "Kami Block v4.0 — Four-part Web Audio groove machine and FM synthesizer with M-Beat Pulse quantization and 3-page mobile performance UI.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"

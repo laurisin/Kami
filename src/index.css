@@ -1,74 +1,291 @@
 @import "tailwindcss";
 
+:root {
+  --pro-ground: #07090F;
+  --pro-chassis: #0C101A;
+  --pro-panel: #141A28;
+  --pro-elevated: #1E2538;
+  --pro-border: #262E42;
+  --pro-border-subtle: rgba(38, 46, 66, 0.76);
+  --pro-text-primary: #F1F5F9;
+  --pro-text-secondary: #94A3B8;
+  --pro-text-muted: #64748B;
+  --t1-orange: #FF6200;
+  --t2-cyan: #00D0FF;
+  --t3-violet: #9D4EDD;
+  --t4-emerald: #10B981;
+}
+
 @layer base {
-  :root {
-    --font-display: 'Chakra Petch', ui-monospace, monospace;
-    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    height: 100vh;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    background-color: var(--pro-ground);
+    color: var(--pro-text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overscroll-behavior: none;
+    touch-action: manipulation;
   }
 
-  html,
-  body {
-    font-family: var(--font-sans);
-    background-color: #060818;
-    color: #ffffff;
-    overscroll-behavior: none;
+  button,
+  [role="slider"],
+  input[type="range"] {
     -webkit-tap-highlight-color: transparent;
   }
 }
 
 .font-display {
-  font-family: var(--font-display);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Space Grotesk", system-ui, sans-serif;
+  letter-spacing: 0.04em;
 }
 
 .font-mono-tabular {
-  font-family: var(--font-mono);
+  font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
   font-variant-numeric: tabular-nums;
 }
 
-/* Eccentric TempleOS VGA dithered desktop + iPad hardware bezel */
+/* Monolithic Obsidian Ground */
 .temple-desktop {
-  background-color: #080b24;
-  background-image:
-    radial-gradient(rgba(85, 255, 255, 0.14) 1px, transparent 1px),
-    radial-gradient(rgba(255, 85, 255, 0.1) 1px, #080b24 1px);
-  background-size: 16px 16px;
-  background-position: 0 0, 8px 8px;
+  background-color: #06080D;
 }
 
+/* Primary Squared-Off Anodized Chassis Container */
 .temple-chassis {
-  background-color: #0c102e;
-  border: 2px solid #55ffff;
-  box-shadow: 6px 6px 0px #000000, 0 0 0 1px #000000;
+  background-color: #0A0D15;
+  border: 1px solid #232B3E;
+  border-radius: 2px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.72);
 }
 
+@media (max-width: 767px) {
+  .temple-chassis {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+/* Flat Precision Dark Hardware Module Panels (Zero Muddy Blur or Curved Bleed) */
 .temple-window {
-  background-color: #101538;
-  border: 2px solid #ffffff;
-  box-shadow: 4px 4px 0px #000000;
+  background-color: #101522;
+  border: 1px solid #232B3E;
+  border-radius: 2px;
 }
 
+/* Flush Recessed Control Well */
+.win95-sunken {
+  background-color: #090C14;
+  border: 1px solid #1E2538;
+  border-radius: 2px;
+}
+
+.win95-status-pane {
+  background-color: #090C14;
+  border: 1px solid #1E2538;
+  border-radius: 2px;
+}
+
+/* Unified Minimalist Pro Dark Title Strips */
 .temple-titlebar-blue {
-  background: linear-gradient(90deg, #0000aa 0%, #0044cc 65%, #aa00aa 100%);
+  background-color: #0E1320;
+  border-bottom: 1px solid #232B3E;
 }
 
 .temple-titlebar-cyan {
-  background: linear-gradient(90deg, #007788 0%, #00aaaa 55%, #0000aa 100%);
+  background-color: #0E1320;
+  border-bottom: 1px solid #232B3E;
 }
 
 .temple-titlebar-magenta {
-  background: linear-gradient(90deg, #880088 0%, #aa00aa 60%, #0000aa 100%);
+  background-color: #121224;
+  border-bottom: 1px solid #232B3E;
 }
 
-.temple-led-screen {
-  background: #000000;
-  border: 2px inset #55ffff;
-}
-
+/* Precision Machined Hardware Button (Compositor-Only Micro Feedback) */
 .temple-bevel-btn {
-  box-shadow: inset 1.5px 1.5px 0px rgba(255, 255, 255, 0.45), inset -1.5px -1.5px 0px rgba(0, 0, 0, 0.75);
+  border-radius: 2px;
+  transform: translate3d(0, 0, 0);
+  will-change: transform, opacity;
+  transition: transform 80ms cubic-bezier(0.2, 0, 0, 1), opacity 120ms ease, background-color 120ms ease, border-color 120ms ease;
 }
 
-.temple-bevel-btn:active {
-  box-shadow: inset 1.5px 1.5px 0px rgba(0, 0, 0, 0.75), inset -1.5px -1.5px 0px rgba(255, 255, 255, 0.3);
+.temple-bevel-btn:active:not(:disabled) {
+  transform: translate3d(0, 0, 0) scale(0.98);
+}
+
+/* Recessed Precision Readout Well */
+.temple-led-screen {
+  background-color: #06080E;
+  border: 1px solid #232B3E;
+  border-radius: 2px;
+}
+
+.led-segment-readout {
+  background-color: #06080E;
+  border: 1px solid #232B3E;
+}
+
+/* Flush Squared Hardware Toggle Switch */
+.apple-pill-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px;
+  background-color: #06080E;
+  border: 1px solid #232B3E;
+  border-radius: 2px;
+  transform: translate3d(0, 0, 0);
+  will-change: transform, opacity;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.apple-pill-thumb {
+  display: block;
+  background-color: #F1F5F9;
+  border-radius: 1px;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), background-color 140ms ease;
+}
+
+/* Armed Recording Indicator (Subdued Precision Red) */
+.led-red-armed {
+  background-color: #DC2626 !important;
+  border-color: #F87171 !important;
+  color: #FFFFFF !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.led-red-armed[data-beat-pulse="1"] {
+  background-color: #EF4444 !important;
+  border-color: #FCA5A5 !important;
+}
+
+/* GPU-Composited Per-Track Audio Trigger Pulse LED (Zero React Re-Renders) */
+.neon-pulse-led {
+  --pulse-color: #00D0FF;
+  background-color: var(--pulse-color);
+  opacity: 0.48;
+  transform: translate3d(0, 0, 0) scale(1);
+  will-change: transform, opacity;
+  transition: transform 85ms cubic-bezier(0.22, 1, 0.36, 1), opacity 95ms ease-out;
+}
+
+.neon-pulse-led[data-pulse="on"],
+.neon-pulse-led[data-pulse="1"] {
+  opacity: 1 !important;
+  transform: translate3d(0, 0, 0) scale(1.32);
+  box-shadow: 0 0 8px var(--pulse-color);
+}
+
+/* Refined Partner Collaboration Outline */
+.remote-halo-p1 {
+  outline: 1.5px solid #00D0FF;
+  outline-offset: 1px;
+}
+
+.remote-halo-p2 {
+  outline: 1.5px solid #FF6200;
+  outline-offset: 1px;
+}
+
+/* ============================================================================
+   60FPS GPU-ACCELERATED SEQUENCER PLAYHEAD SWEEP & ACTIVE-STEP HIT PULSE
+   Driven purely by direct DOM attribute toggling (`data-playhead="true"`),
+   zero React re-renders per sequencer tick.
+   ============================================================================ */
+.step-pad {
+  --track-accent: #00D0FF;
+  transform: translate3d(0, 0, 0);
+  will-change: transform, opacity;
+  transition: transform 75ms cubic-bezier(0.2, 0, 0, 1), opacity 90ms ease, border-color 80ms ease;
+}
+
+/* Running playhead sweep across inactive recessed steps */
+.step-pad[data-playhead="true"],
+.step-pad[data-playing="true"] {
+  border-color: var(--track-accent) !important;
+  box-shadow:
+    inset 0 0 0 1.5px var(--track-accent),
+    0 0 10px -2px var(--track-accent) !important;
+  z-index: 2;
+}
+
+.step-pad[data-playhead="true"] .step-led-seg,
+.step-pad[data-playing="true"] .step-led-seg {
+  background-color: #FFFFFF !important;
+  box-shadow: 0 0 6px var(--track-accent);
+}
+
+.step-pad[data-playhead="true"] .step-num,
+.step-pad[data-playing="true"] .step-num {
+  color: #FFFFFF !important;
+}
+
+/* Active triggered step hit pulse (high-contrast pop + subtle GPU scale) */
+.step-pad[data-playhead="true"][data-active="true"],
+.step-pad[data-playing="true"][data-active="true"] {
+  transform: translate3d(0, 0, 0) scale(1.05);
+  border-color: #FFFFFF !important;
+  filter: brightness(1.22);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.92),
+    0 0 14px -1px var(--track-accent) !important;
+  z-index: 3;
+}
+
+.step-pad[data-playhead="true"][data-active="true"] .step-num,
+.step-pad[data-playing="true"][data-active="true"] .step-num {
+  color: #07090F !important;
+}
+
+/* Mobile Phone Portrait-Only Lock Overlay (affects phones in landscape max-height <= 500px; tablets & desktops unaffected) */
+.mobile-landscape-guard {
+  display: none;
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .mobile-landscape-guard {
+    display: flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .temple-bevel-btn,
+  .apple-pill-thumb,
+  .neon-pulse-led,
+  .step-pad {
+    transition: none;
+  }
+}
+
+/* Minimal Scrollbar Utilities */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #07090F;
+}
+::-webkit-scrollbar-thumb {
+  background: #1E2538;
+  border-radius: 1px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #262E42;
 }
